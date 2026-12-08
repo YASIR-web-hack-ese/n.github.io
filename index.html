@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Yasir Ali Khan — Big Data Specialist, Python Developer, and cybersecurity-focused IT student from Peshawar, Pakistan." />
+  <title>Yasir Ali Khan — Big Data &amp; Cybersecurity Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Optical scroll progress indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress-bar" id="scrollProgress"></span>
+  </div>
+
+  <!-- Ambient refractive light canvas behind glass layers -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+    <div class="cursor-lens" id="cursorLens"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Yasir Ali Khan home">
+        <span class="brand-mark" aria-hidden="true">Y</span>
+        <span>Yasir<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="lens-toggle glass-pill"
+          id="lensToggle"
+          type="button"
+          aria-pressed="true"
+          title="Toggle optical cursor lens"
+        >
+          <svg class="glasses-icon" viewBox="0 0 36 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="2.5" width="13" height="11" rx="4.5" stroke="currentColor" stroke-width="1.6" />
+            <rect x="21.5" y="2.5" width="13" height="11" rx="4.5" stroke="currentColor" stroke-width="1.6" />
+            <path d="M14.5 7.5C16.2 6.3 19.8 6.3 21.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>Optical Mode</span>
+        </button>
+
+        <a class="button button-small button-glass" href="#contact">
+          Let’s connect <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          class="menu-toggle glass-pill"
+          id="menuToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer glass-panel" id="mobileDrawer" hidden>
+      <ul class="mobile-nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="button button-primary mobile-cta" href="#contact">
+        Let’s connect <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <p class="eyebrow glass-pill hero-anim" style="--delay: 0ms">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for meaningful opportunities
+          </p>
+
+          <h1 id="hero-title" class="hero-anim" style="--delay: 90ms">
+            Building secure systems<br />
+            <em>with data at the core.</em>
+          </h1>
+
+          <p class="hero-intro hero-anim" style="--delay: 180ms">
+            I’m Yasir Ali Khan — a Big Data Specialist, Python Developer, and cybersecurity-focused IT student turning complex technical challenges into clear, scalable solutions.
+          </p>
+
+          <div class="hero-actions hero-anim" style="--delay: 260ms">
+            <a class="button button-primary" href="#work">
+              Explore my work <span aria-hidden="true">↗</span>
+            </a>
+            <a class="text-link glass-pill-link" href="#about">
+              More about me <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="hero-meta glass-panel hero-anim" style="--delay: 340ms" aria-label="Profile highlights">
+            <span><strong>01</strong> Peshawar, Pakistan</span>
+            <span><strong>02</strong> BS-IT at UAP</span>
+            <span><strong>03</strong> CEH · CCNA</span>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-anim" style="--delay: 160ms">
+          <div class="visual-frame glass-panel glass-tilt" data-tilt="8">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <div class="prism-sweep" aria-hidden="true"></div>
+            <div class="visual-grid" aria-hidden="true"></div>
+
+            <div class="visual-label glass-pill">DATA / SECURITY / PYTHON</div>
+
+            <div class="portrait-lens">
+              <img src="yasir.jpng.jpeg" alt="Portrait of Yasir Ali Khan" />
+              <div class="portrait-glass-tint" aria-hidden="true"></div>
+            </div>
+
+            <div class="visual-card visual-card-top glass-panel float-slow">
+              <span class="card-icon" aria-hidden="true">⌁</span>
+              <span>
+                <strong>Threat-aware</strong>
+                <small>By design</small>
+              </span>
+            </div>
+
+            <div class="visual-card visual-card-bottom glass-panel float-delayed">
+              <span class="card-number">03</span>
+              <span>
+                <strong>Core disciplines</strong>
+                <small>Data · Network · Code</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <span>Scroll to discover</span>
+        <i class="fa-solid fa-arrow-down"></i>
+      </div>
+    </section>
+
+    <section class="statement-section" aria-label="Professional statement">
+      <div class="container">
+        <div class="statement-card glass-panel reveal-focus">
+          <div class="statement-grid">
+            <p class="section-kicker">01 / The approach</p>
+            <p class="statement">
+              Technology should be <span>useful, resilient,</span> and ready for what comes next.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about" aria-labelledby="about-title">
+      <div class="container two-column">
+        <div class="reveal-focus">
+          <p class="section-kicker">02 / About me</p>
+          <h2 id="about-title">Curious by nature.<br /><span>Precise by practice.</span></h2>
+
+          <div class="optical-lens-card glass-panel reveal-focus" style="--reveal-delay: 120ms">
+            <div class="lens-rings" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div>
+              <p class="lens-caption">FOCUS LENS</p>
+              <p class="lens-metric">Clarity across data, code &amp; defense</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy glass-panel glass-tilt reveal-focus" data-tilt="5" style="--reveal-delay: 140ms">
+          <div class="glass-glare" aria-hidden="true"></div>
+          <p>
+            I’m an IT student at the University of Agriculture Peshawar with a strong interest in the systems that power our connected world. My work sits at the intersection of data engineering, Python development, network administration, and cybersecurity.
+          </p>
+          <p>
+            Through my research affiliation with the Secured IoT Devices Lab at UET Peshawar, I’m exploring how thoughtful engineering can make devices, networks, and data more trustworthy.
+          </p>
+          <a class="text-link accent-link" href="#contact">
+            Start a conversation <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="expertise-section section" id="expertise" aria-labelledby="expertise-title">
+      <div class="container">
+        <div class="section-heading reveal-focus">
+          <div>
+            <p class="section-kicker">03 / What I do</p>
+            <h2 id="expertise-title">A practical technical<br /><span>toolkit for real problems.</span></h2>
+          </div>
+          <p class="section-note glass-panel">
+            From the first line of code to the final network check, I care about building things that work — and keep working.
+          </p>
+        </div>
+
+        <div class="expertise-grid">
+          <article class="expertise-card glass-panel glass-tilt featured reveal-focus" data-tilt="7" style="--reveal-delay: 0ms">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <span class="card-index">01</span>
+            <div class="card-icon-wrap">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            </div>
+            <h3>Big Data &amp; Analytics</h3>
+            <p>Working with data processing, analysis, and the fundamentals of building data-driven systems that turn information into insight.</p>
+            <ul>
+              <li>Data processing</li>
+              <li>Big Data fundamentals</li>
+              <li>Data analysis</li>
+            </ul>
+          </article>
+
+          <article class="expertise-card glass-panel glass-tilt reveal-focus" data-tilt="7" style="--reveal-delay: 90ms">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <span class="card-index">02</span>
+            <div class="card-icon-wrap">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+            </div>
+            <h3>Python Development</h3>
+            <p>Creating clean automation, practical APIs, and useful tools with Python, FastAPI, and structured JSON workflows.</p>
+            <ul>
+              <li>Python automation</li>
+              <li>FastAPI &amp; APIs</li>
+              <li>JSON processing</li>
+            </ul>
+          </article>
+
+          <article class="expertise-card glass-panel glass-tilt reveal-focus" data-tilt="7" style="--reveal-delay: 180ms">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <span class="card-index">03</span>
+            <div class="card-icon-wrap">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            </div>
+            <h3>Cybersecurity</h3>
+            <p>Applying threat detection concepts and ethical hacking principles to understand risk and strengthen digital environments.</p>
+            <ul>
+              <li>Threat detection</li>
+              <li>Security assessment</li>
+              <li>IoT security</li>
+            </ul>
+          </article>
+
+          <article class="expertise-card glass-panel glass-tilt reveal-focus" data-tilt="7" style="--reveal-delay: 270ms">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <span class="card-index">04</span>
+            <div class="card-icon-wrap">
+              <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+            </div>
+            <h3>Networks &amp; Infrastructure</h3>
+            <p>Configuring, troubleshooting, and understanding the network layer that keeps modern applications connected.</p>
+            <ul>
+              <li>Routing &amp; switching</li>
+              <li>VLAN management</li>
+              <li>TCP/IP &amp; Linux</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-heading reveal-focus">
+          <div>
+            <p class="section-kicker">04 / Selected focus</p>
+            <h2 id="work-title">Where curiosity<br /><span>becomes capability.</span></h2>
+          </div>
+          <p class="section-note glass-panel">
+            A growing collection of learning projects and technical directions shaped by security, scale, and impact.
+          </p>
+        </div>
+
+        <div class="project-list">
+          <article class="project-row glass-panel glass-tilt reveal-focus" data-tilt="3" style="--reveal-delay: 0ms">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <div class="project-number">01</div>
+            <div class="project-main">
+              <p class="project-type">Research affiliation · IoT security</p>
+              <h3>Secured IoT Devices Lab</h3>
+              <p>Exploring security fundamentals for connected devices and the networks they rely on, as part of the SID research community at UET Peshawar.</p>
+              <div class="tag-list">
+                <span>IoT</span>
+                <span>Threat modeling</span>
+                <span>Research</span>
+              </div>
+            </div>
+            <div class="project-arrow" aria-hidden="true">↗</div>
+          </article>
+
+          <article class="project-row glass-panel glass-tilt reveal-focus" data-tilt="3" style="--reveal-delay: 100ms">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <div class="project-number">02</div>
+            <div class="project-main">
+              <p class="project-type">Development direction · Python</p>
+              <h3>Data-first API systems</h3>
+              <p>Designing the foundations of lightweight APIs that process structured information cleanly and make useful data easier to access.</p>
+              <div class="tag-list">
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>JSON</span>
+              </div>
+            </div>
+            <div class="project-arrow" aria-hidden="true">↗</div>
+          </article>
+
+          <article class="project-row glass-panel glass-tilt reveal-focus" data-tilt="3" style="--reveal-delay: 200ms">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <div class="project-number">03</div>
+            <div class="project-main">
+              <p class="project-type">Core practice · Networking</p>
+              <h3>Network visibility &amp; defense</h3>
+              <p>Building a stronger understanding of how routing, switching, VLANs, and threat detection work together to create safer networks.</p>
+              <div class="tag-list">
+                <span>CCNA</span>
+                <span>TCP/IP</span>
+                <span>Security</span>
+              </div>
+            </div>
+            <div class="project-arrow" aria-hidden="true">↗</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section section" id="journey" aria-labelledby="journey-title">
+      <div class="container journey-grid">
+        <div class="reveal-focus">
+          <p class="section-kicker">05 / The journey</p>
+          <h2 id="journey-title">Learning with<br /><span>intention.</span></h2>
+          <p class="journey-intro">
+            Every certification and affiliation is another way to make the fundamentals stronger.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item glass-panel reveal-focus" style="--reveal-delay: 0ms">
+            <span class="timeline-year">CURRENT</span>
+            <div>
+              <h3>BS Information Technology</h3>
+              <p>University of Agriculture Peshawar</p>
+            </div>
+          </div>
+
+          <div class="timeline-item glass-panel reveal-focus" style="--reveal-delay: 110ms">
+            <span class="timeline-year">RESEARCH</span>
+            <div>
+              <h3>SID Research Associate</h3>
+              <p>Secured IoT Devices Lab · UET Peshawar</p>
+            </div>
+          </div>
+
+          <div class="timeline-item glass-panel reveal-focus" style="--reveal-delay: 220ms">
+            <span class="timeline-year">CERTIFIED</span>
+            <div>
+              <h3>CEH &amp; CCNA</h3>
+              <p>Ethical hacking · Networking foundations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card glass-panel glass-tilt reveal-focus" data-tilt="4">
+          <div class="glass-glare" aria-hidden="true"></div>
+          <div class="contact-grid">
+            <div>
+              <p class="section-kicker">06 / Let’s connect</p>
+              <h2 id="contact-title">Have a challenge<br /><em>worth solving?</em></h2>
+            </div>
+
+            <div class="contact-details">
+              <p class="contact-copy">
+                Whether you want to talk about data, networks, security, or a future collaboration, I’d love to hear from you.
+              </p>
+              <a class="contact-email glass-pill" href="mailto:attaleghyasiralikhan@gmail.com">
+                attaleghyasiralikhan@gmail.com <span aria-hidden="true">↗</span>
+              </a>
+              <p class="contact-location">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                Peshawar, Khyber Pakhtunkhwa, Pakistan
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap glass-panel">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">Y</span>
+        <span>Yasir<span class="brand-dot">.</span></span>
+      </a>
+      <p>© 2026 Yasir Ali Khan. Built with purpose.</p>
+      <div class="social-links">
+        <a
+          class="glass-pill"
+          href="https://www.linkedin.com/in/yasir-ali-khan-887145280"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile — Yasir Ali Khan"
+          title="LinkedIn — Yasir Ali Khan"
+        >
+          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+        <a
+          class="glass-pill"
+          href="https://github.com/YASIR-web-hack-ese"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile — YASIR-web-hack-ese"
+          title="GitHub — YASIR-web-hack-ese"
+        >
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
