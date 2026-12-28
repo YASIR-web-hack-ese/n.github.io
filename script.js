@@ -1,45 +1,44 @@
 (() => {
   'use strict';
 
+  const OWNER_EMAIL = 'attaleghyasiralikhan@gmail.com';
   const root = document.documentElement;
-  root.classList.add('js-ready');
+  root.classList.add('js-enabled');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
   const siteHeader = document.getElementById('siteHeader');
-  const scrollProgress = document.getElementById('scrollProgress');
-  const cursorLens = document.getElementById('cursorLens');
-  const lensToggle = document.getElementById('lensToggle');
+  const progressFill = document.getElementById('progressFill');
+  const navLinks = Array.from(document.querySelectorAll('#navLinks a'));
   const menuToggle = document.getElementById('menuToggle');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const mobileMenu = document.getElementById('mobileMenu');
 
-  // 1. Scroll progress bar, floating header state, and active section highlight
+  // 1. Scroll progress bar, floating header elevation & active section link
   const sections = navLinks
     .map((link) => {
-      const id = link.getAttribute('href');
-      return id && id.startsWith('#') ? document.querySelector(id) : null;
+      const href = link.getAttribute('href');
+      return href && href.startsWith('#') ? document.querySelector(href) : null;
     })
     .filter(Boolean);
 
-  function updateScrollUI() {
+  function updateScrollState() {
     const scrollY = window.scrollY;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? Math.min(100, (scrollY / maxScroll) * 100) : 0;
+    const pct = maxScroll > 0 ? Math.min(100, (scrollY / maxScroll) * 100) : 0;
 
-    if (scrollProgress) {
-      scrollProgress.style.width = `${progress.toFixed(2)}%`;
+    if (progressFill) {
+      progressFill.style.width = `${pct.toFixed(2)}%`;
     }
 
     if (siteHeader) {
-      siteHeader.classList.toggle('is-scrolled', scrollY > 36);
+      siteHeader.classList.toggle('is-scrolled', scrollY > 28);
     }
 
-    const triggerY = scrollY + window.innerHeight * 0.34;
+    const trigger = scrollY + window.innerHeight * 0.34;
     let activeId = '';
     for (const section of sections) {
-      if (section.offsetTop <= triggerY) {
+      if (section.offsetTop <= trigger) {
         activeId = `#${section.id}`;
       }
     }
@@ -49,152 +48,278 @@
     });
   }
 
-  let scrollTicking = false;
+  let ticking = false;
   window.addEventListener(
     'scroll',
     () => {
-      if (!scrollTicking) {
+      if (!ticking) {
         window.requestAnimationFrame(() => {
-          updateScrollUI();
-          scrollTicking = false;
+          updateScrollState();
+          ticking = false;
         });
-        scrollTicking = true;
+        ticking = true;
       }
     },
     { passive: true }
   );
-  updateScrollUI();
+  updateScrollState();
 
-  // 2. Optical Blur-to-Focus Scroll Reveal
-  const revealItems = document.querySelectorAll('.reveal-focus');
+  // 2. Smooth staggered scroll reveals
+  const revealNodes = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+            obs.unobserve(entry.target);
           }
         });
       },
-      {
-        threshold: 0.14,
-        rootMargin: '0px 0px -40px 0px',
-      }
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
     );
 
-    revealItems.forEach((item) => revealObserver.observe(item));
+    revealNodes.forEach((node) => observer.observe(node));
   } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
+    revealNodes.forEach((node) => node.classList.add('is-visible'));
   }
 
-  // 3. Optical Cursor Lens Spotlight (toggled by Optical Mode button)
-  let lensEnabled = !prefersReducedMotion && !isTouchDevice;
-  document.body.classList.toggle('lens-active', lensEnabled);
-
-  if (lensToggle) {
-    lensToggle.setAttribute('aria-pressed', String(lensEnabled));
-    lensToggle.addEventListener('click', () => {
-      lensEnabled = !lensEnabled;
-      document.body.classList.toggle('lens-active', lensEnabled);
-      lensToggle.setAttribute('aria-pressed', String(lensEnabled));
-      if (!lensEnabled && cursorLens) {
-        cursorLens.classList.remove('is-visible');
-      }
-    });
-  }
-
-  if (cursorLens && !prefersReducedMotion && !isTouchDevice) {
-    let targetX = -9999;
-    let targetY = -9999;
-    let currentX = -9999;
-    let currentY = -9999;
-    let rafActive = false;
-
-    const animateLens = () => {
-      currentX += (targetX - currentX) * 0.18;
-      currentY += (targetY - currentY) * 0.18;
-      cursorLens.style.transform = `translate3d(${currentX - 210}px, ${currentY - 210}px, 0)`;
-
-      if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
-        window.requestAnimationFrame(animateLens);
-      } else {
-        rafActive = false;
-      }
-    };
-
-    window.addEventListener(
-      'pointermove',
-      (event) => {
-        if (!lensEnabled) return;
-        targetX = event.clientX;
-        targetY = event.clientY;
-        if (currentX === -9999) {
-          currentX = targetX;
-          currentY = targetY;
-        }
-        cursorLens.classList.add('is-visible');
-        if (!rafActive) {
-          rafActive = true;
-          window.requestAnimationFrame(animateLens);
-        }
-      },
-      { passive: true }
-    );
-
-    document.addEventListener('mouseleave', () => {
-      cursorLens.classList.remove('is-visible');
-    });
-  }
-
-  // 4. 3D Glass Tilt & Dynamic Specular Reflection
-  if (!prefersReducedMotion && !isTouchDevice) {
-    const tiltCards = document.querySelectorAll('.glass-tilt');
-    tiltCards.forEach((card) => {
-      const maxTilt = Number(card.dataset.tilt) || 6;
-
+  // 3. Subtle pointer-tracked specular light sheen on frosted glass cards
+  if (!prefersReducedMotion && !isTouch) {
+    const glassCards = document.querySelectorAll('.glass-card');
+    glassCards.forEach((card) => {
       card.addEventListener('pointermove', (event) => {
         const rect = card.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-        const px = x / rect.width;
-        const py = y / rect.height;
-
-        const rotateY = (px - 0.5) * maxTilt * 2;
-        const rotateX = (0.5 - py) * maxTilt * 2;
-
-        card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
-        card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
-      });
-
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+        card.style.setProperty('--my', `${y.toFixed(1)}%`);
       });
     });
   }
 
-  // 5. Accessible Mobile Glass Drawer
-  if (menuToggle && mobileDrawer) {
-    const closeDrawer = () => {
+  // 4. Interactive Projects category filter
+  const filterButtons = Array.from(document.querySelectorAll('.filter-pill'));
+  const projectCards = Array.from(document.querySelectorAll('.project-card'));
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const category = btn.dataset.filter || 'all';
+
+      filterButtons.forEach((other) => {
+        const isCurrent = other === btn;
+        other.classList.toggle('is-active', isCurrent);
+        other.setAttribute('aria-pressed', String(isCurrent));
+      });
+
+      projectCards.forEach((card) => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('is-filtered-out', !match);
+        if (match) {
+          card.classList.add('is-visible');
+        }
+      });
+    });
+  });
+
+  // Clipboard helper with textarea fallback
+  async function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.top = '-9999px';
+    document.body.appendChild(temp);
+    temp.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(temp);
+    return ok;
+  }
+
+  // 5. One-click Copy Email button
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyEmailLabel = document.getElementById('copyEmailLabel');
+
+  if (copyEmailBtn && copyEmailLabel) {
+    let resetTimer = null;
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await copyToClipboard(OWNER_EMAIL);
+        copyEmailBtn.classList.add('is-copied');
+        copyEmailLabel.textContent = 'Copied!';
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          copyEmailBtn.classList.remove('is-copied');
+          copyEmailLabel.textContent = 'Copy';
+        }, 2200);
+      } catch {
+        copyEmailLabel.textContent = 'Select & Copy';
+      }
+    });
+  }
+
+  // 6. Working UI Contact Form with validation, mailto handoff & copy action
+  const contactForm = document.getElementById('contactForm');
+  const formSuccess = document.getElementById('formSuccess');
+  const successSummary = document.getElementById('successSummary');
+  const mailtoLaunchBtn = document.getElementById('mailtoLaunchBtn');
+  const copyMessageBtn = document.getElementById('copyMessageBtn');
+  const copyMessageLabel = document.getElementById('copyMessageLabel');
+  const resetFormBtn = document.getElementById('resetFormBtn');
+
+  let preparedPlainMessage = '';
+
+  function setFieldError(inputId, errorId, message) {
+    const input = document.getElementById(inputId);
+    const errorEl = document.getElementById(errorId);
+    if (!input || !errorEl) return;
+    const field = input.closest('.form-field');
+    if (field) {
+      field.classList.toggle('has-error', Boolean(message));
+    }
+    errorEl.textContent = message;
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  if (contactForm && formSuccess) {
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = (document.getElementById('contactName')?.value || '').trim();
+      const email = (document.getElementById('contactEmail')?.value || '').trim();
+      const subject = (document.getElementById('contactSubject')?.value || '').trim();
+      const message = (document.getElementById('contactMessage')?.value || '').trim();
+
+      let valid = true;
+
+      if (name.length < 2) {
+        setFieldError('contactName', 'nameError', 'Please enter your name.');
+        valid = false;
+      } else {
+        setFieldError('contactName', 'nameError', '');
+      }
+
+      if (!isValidEmail(email)) {
+        setFieldError('contactEmail', 'emailError', 'Please enter a valid email address.');
+        valid = false;
+      } else {
+        setFieldError('contactEmail', 'emailError', '');
+      }
+
+      if (subject.length < 3) {
+        setFieldError('contactSubject', 'subjectError', 'Please add a brief subject.');
+        valid = false;
+      } else {
+        setFieldError('contactSubject', 'subjectError', '');
+      }
+
+      if (message.length < 10) {
+        setFieldError('contactMessage', 'messageError', 'Please write at least 10 characters.');
+        valid = false;
+      } else {
+        setFieldError('contactMessage', 'messageError', '');
+      }
+
+      if (!valid) return;
+
+      preparedPlainMessage = `Subject: ${subject}\nFrom: ${name} (${email})\n\n${message}`;
+      const mailtoBody = `Hi Yasir,\n\n${message}\n\nBest regards,\n${name}\n(${email})`;
+      const mailtoHref = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+
+      if (mailtoLaunchBtn) {
+        mailtoLaunchBtn.setAttribute('href', mailtoHref);
+      }
+
+      if (successSummary) {
+        successSummary.textContent = `Thanks, ${name}! Your note "${subject}" is ready to send to ${OWNER_EMAIL}.`;
+      }
+
+      contactForm.hidden = true;
+      formSuccess.hidden = false;
+    });
+
+    // Clear field errors while typing
+    [
+      ['contactName', 'nameError'],
+      ['contactEmail', 'emailError'],
+      ['contactSubject', 'subjectError'],
+      ['contactMessage', 'messageError'],
+    ].forEach(([inputId, errorId]) => {
+      const input = document.getElementById(inputId);
+      if (input) {
+        input.addEventListener('input', () => setFieldError(inputId, errorId, ''));
+      }
+    });
+  }
+
+  if (copyMessageBtn && copyMessageLabel) {
+    let msgTimer = null;
+    copyMessageBtn.addEventListener('click', async () => {
+      if (!preparedPlainMessage) return;
+      try {
+        await copyToClipboard(preparedPlainMessage);
+        copyMessageLabel.textContent = 'Message Copied!';
+        window.clearTimeout(msgTimer);
+        msgTimer = window.setTimeout(() => {
+          copyMessageLabel.textContent = 'Copy Message';
+        }, 2200);
+      } catch {
+        copyMessageLabel.textContent = 'Copy Failed';
+      }
+    });
+  }
+
+  if (resetFormBtn && contactForm && formSuccess) {
+    resetFormBtn.addEventListener('click', () => {
+      contactForm.reset();
+      formSuccess.hidden = true;
+      contactForm.hidden = false;
+      preparedPlainMessage = '';
+      if (copyMessageLabel) {
+        copyMessageLabel.textContent = 'Copy Message';
+      }
+    });
+  }
+
+  // 7. Accessible Mobile Drawer Menu
+  if (menuToggle && mobileMenu) {
+    const closeMenu = () => {
       menuToggle.setAttribute('aria-expanded', 'false');
-      mobileDrawer.hidden = true;
+      mobileMenu.hidden = true;
     };
 
     menuToggle.addEventListener('click', () => {
-      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-      mobileDrawer.hidden = isExpanded;
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.hidden = expanded;
     });
 
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeDrawer);
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
     });
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-        closeDrawer();
+        closeMenu();
         menuToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (
+        menuToggle.getAttribute('aria-expanded') === 'true' &&
+        !mobileMenu.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
       }
     });
   }

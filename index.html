@@ -3,412 +3,831 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Yasir Ali Khan — Big Data Specialist, Python Developer, and cybersecurity-focused IT student from Peshawar, Pakistan." />
-  <title>Yasir Ali Khan — Big Data &amp; Cybersecurity Portfolio</title>
+  <meta
+    name="description"
+    content="Yasir Ali Khan — Forward Deployed Engineer (FDE), Full-Stack Web Developer, RAG, LLMs & AI Agents Builder, and Certified Ethical Hacker (CEH)."
+  />
+  <meta name="theme-color" content="#f4f8ff" />
+  <title>Yasir Ali Khan — Forward Deployed Engineer | Full-Stack &amp; AI Agents</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Optical scroll progress indicator -->
-  <div class="scroll-progress" aria-hidden="true">
-    <span class="scroll-progress-bar" id="scrollProgress"></span>
+  <!-- Reading progress ribbon -->
+  <div class="progress-track" aria-hidden="true">
+    <span class="progress-fill" id="progressFill"></span>
   </div>
 
-  <!-- Ambient refractive light canvas behind glass layers -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-    <div class="ambient-grid"></div>
-    <div class="cursor-lens" id="cursorLens"></div>
+  <!-- Soft pastel aurora backdrop behind frosted glass layers -->
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="aurora-blob blob-sky"></div>
+    <div class="aurora-blob blob-lavender"></div>
+    <div class="aurora-blob blob-mint"></div>
+    <div class="aurora-blob blob-peach"></div>
+    <div class="aurora-mesh"></div>
   </div>
 
+  <!-- Floating frosted pill navigation -->
   <header class="site-header" id="siteHeader">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Yasir Ali Khan home">
-        <span class="brand-mark" aria-hidden="true">Y</span>
-        <span>Yasir<span class="brand-dot">.</span></span>
-      </a>
-
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#about">About</a></li>
-          <li><a href="#expertise">Expertise</a></li>
-          <li><a href="#work">Projects</a></li>
-          <li><a href="#journey">Journey</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <button
-          class="lens-toggle glass-pill"
-          id="lensToggle"
-          type="button"
-          aria-pressed="true"
-          title="Toggle optical cursor lens"
-        >
-          <svg class="glasses-icon" viewBox="0 0 36 16" fill="none" aria-hidden="true">
-            <rect x="1.5" y="2.5" width="13" height="11" rx="4.5" stroke="currentColor" stroke-width="1.6" />
-            <rect x="21.5" y="2.5" width="13" height="11" rx="4.5" stroke="currentColor" stroke-width="1.6" />
-            <path d="M14.5 7.5C16.2 6.3 19.8 6.3 21.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
-          <span>Optical Mode</span>
-        </button>
-
-        <a class="button button-small button-glass" href="#contact">
-          Let’s connect <span aria-hidden="true">↗</span>
+    <div class="container">
+      <div class="nav-pill">
+        <a class="brand" href="#top" aria-label="Yasir Ali Khan — Home">
+          <span class="brand-badge" aria-hidden="true">YK</span>
+          <span class="brand-name">Yasir Ali Khan</span>
         </a>
 
-        <button
-          class="menu-toggle glass-pill"
-          id="menuToggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobileDrawer"
-          aria-label="Toggle navigation menu"
-        >
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <ul class="nav-list" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
 
-    <div class="mobile-drawer glass-panel" id="mobileDrawer" hidden>
-      <ul class="mobile-nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#expertise">Expertise</a></li>
-        <li><a href="#work">Projects</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a class="button button-primary mobile-cta" href="#contact">
-        Let’s connect <span aria-hidden="true">↗</span>
-      </a>
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm nav-cta" href="#contact">
+            Let’s Talk
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+
+          <button
+            class="menu-btn"
+            id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile frosted drawer -->
+      <nav class="mobile-menu glass-card" id="mobileMenu" aria-label="Mobile navigation" hidden>
+        <ul class="mobile-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#contact">
+          Let’s Talk
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </nav>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
+    <!-- 1. Hero Section -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-grid container">
-        <div class="hero-copy">
-          <p class="eyebrow glass-pill hero-anim" style="--delay: 0ms">
-            <span class="status-dot" aria-hidden="true"></span>
-            Available for meaningful opportunities
-          </p>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="status-pill reveal" style="--delay: 0ms">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>Forward Deployed Engineer · Open to Opportunities</span>
+          </div>
 
-          <h1 id="hero-title" class="hero-anim" style="--delay: 90ms">
-            Building secure systems<br />
-            <em>with data at the core.</em>
+          <h1 id="hero-title" class="hero-name reveal" style="--delay: 80ms">
+            Hi, I’m <span class="gradient-text">Yasir Ali Khan</span>
           </h1>
 
-          <p class="hero-intro hero-anim" style="--delay: 180ms">
-            I’m Yasir Ali Khan — a Big Data Specialist, Python Developer, and cybersecurity-focused IT student turning complex technical challenges into clear, scalable solutions.
+          <p class="hero-role reveal" style="--delay: 140ms">
+            Forward Deployed Engineer (FDE) <span class="role-sep">|</span> Full-Stack Web Developer
+            <span class="role-sep">|</span> RAG, LLMs &amp; AI Agents
+            <span class="role-sep">|</span> Certified Ethical Hacker (CEH)
           </p>
 
-          <div class="hero-actions hero-anim" style="--delay: 260ms">
-            <a class="button button-primary" href="#work">
-              Explore my work <span aria-hidden="true">↗</span>
+          <p class="hero-tagline reveal" style="--delay: 200ms">
+            I build, ship, and secure production software—from full-stack apps to RAG pipelines and
+            AI agents.
+          </p>
+
+          <div class="hero-buttons reveal" style="--delay: 260ms">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/YASIR-web-hack-ese"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              GitHub
             </a>
-            <a class="text-link glass-pill-link" href="#about">
-              More about me <span aria-hidden="true">↓</span>
+            <a
+              class="btn btn-glass"
+              href="https://www.linkedin.com/in/yasir-ali-khan-887145280"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              LinkedIn
+            </a>
+            <a class="btn btn-ghost" href="#projects">
+              View Projects
+              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
             </a>
           </div>
-
-          <div class="hero-meta glass-panel hero-anim" style="--delay: 340ms" aria-label="Profile highlights">
-            <span><strong>01</strong> Peshawar, Pakistan</span>
-            <span><strong>02</strong> BS-IT at UAP</span>
-            <span><strong>03</strong> CEH · CCNA</span>
-          </div>
         </div>
 
-        <div class="hero-visual hero-anim" style="--delay: 160ms">
-          <div class="visual-frame glass-panel glass-tilt" data-tilt="8">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <div class="prism-sweep" aria-hidden="true"></div>
-            <div class="visual-grid" aria-hidden="true"></div>
+        <!-- Right-side frosted profile bento card -->
+        <aside class="hero-profile-wrap reveal" style="--delay: 180ms" aria-label="Profile overview">
+          <div class="profile-card glass-card">
+            <span class="sheen" aria-hidden="true"></span>
 
-            <div class="visual-label glass-pill">DATA / SECURITY / PYTHON</div>
-
-            <div class="portrait-lens">
-              <img src="yasir.jpng.jpeg" alt="Portrait of Yasir Ali Khan" />
-              <div class="portrait-glass-tint" aria-hidden="true"></div>
-            </div>
-
-            <div class="visual-card visual-card-top glass-panel float-slow">
-              <span class="card-icon" aria-hidden="true">⌁</span>
-              <span>
-                <strong>Threat-aware</strong>
-                <small>By design</small>
-              </span>
-            </div>
-
-            <div class="visual-card visual-card-bottom glass-panel float-delayed">
-              <span class="card-number">03</span>
-              <span>
-                <strong>Core disciplines</strong>
-                <small>Data · Network · Code</small>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-scroll" aria-hidden="true">
-        <span>Scroll to discover</span>
-        <i class="fa-solid fa-arrow-down"></i>
-      </div>
-    </section>
-
-    <section class="statement-section" aria-label="Professional statement">
-      <div class="container">
-        <div class="statement-card glass-panel reveal-focus">
-          <div class="statement-grid">
-            <p class="section-kicker">01 / The approach</p>
-            <p class="statement">
-              Technology should be <span>useful, resilient,</span> and ready for what comes next.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-section section" id="about" aria-labelledby="about-title">
-      <div class="container two-column">
-        <div class="reveal-focus">
-          <p class="section-kicker">02 / About me</p>
-          <h2 id="about-title">Curious by nature.<br /><span>Precise by practice.</span></h2>
-
-          <div class="optical-lens-card glass-panel reveal-focus" style="--reveal-delay: 120ms">
-            <div class="lens-rings" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div>
-              <p class="lens-caption">FOCUS LENS</p>
-              <p class="lens-metric">Clarity across data, code &amp; defense</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-copy glass-panel glass-tilt reveal-focus" data-tilt="5" style="--reveal-delay: 140ms">
-          <div class="glass-glare" aria-hidden="true"></div>
-          <p>
-            I’m an IT student at the University of Agriculture Peshawar with a strong interest in the systems that power our connected world. My work sits at the intersection of data engineering, Python development, network administration, and cybersecurity.
-          </p>
-          <p>
-            Through my research affiliation with the Secured IoT Devices Lab at UET Peshawar, I’m exploring how thoughtful engineering can make devices, networks, and data more trustworthy.
-          </p>
-          <a class="text-link accent-link" href="#contact">
-            Start a conversation <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="expertise-section section" id="expertise" aria-labelledby="expertise-title">
-      <div class="container">
-        <div class="section-heading reveal-focus">
-          <div>
-            <p class="section-kicker">03 / What I do</p>
-            <h2 id="expertise-title">A practical technical<br /><span>toolkit for real problems.</span></h2>
-          </div>
-          <p class="section-note glass-panel">
-            From the first line of code to the final network check, I care about building things that work — and keep working.
-          </p>
-        </div>
-
-        <div class="expertise-grid">
-          <article class="expertise-card glass-panel glass-tilt featured reveal-focus" data-tilt="7" style="--reveal-delay: 0ms">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <span class="card-index">01</span>
-            <div class="card-icon-wrap">
-              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-            </div>
-            <h3>Big Data &amp; Analytics</h3>
-            <p>Working with data processing, analysis, and the fundamentals of building data-driven systems that turn information into insight.</p>
-            <ul>
-              <li>Data processing</li>
-              <li>Big Data fundamentals</li>
-              <li>Data analysis</li>
-            </ul>
-          </article>
-
-          <article class="expertise-card glass-panel glass-tilt reveal-focus" data-tilt="7" style="--reveal-delay: 90ms">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <span class="card-index">02</span>
-            <div class="card-icon-wrap">
-              <i class="fa-solid fa-code" aria-hidden="true"></i>
-            </div>
-            <h3>Python Development</h3>
-            <p>Creating clean automation, practical APIs, and useful tools with Python, FastAPI, and structured JSON workflows.</p>
-            <ul>
-              <li>Python automation</li>
-              <li>FastAPI &amp; APIs</li>
-              <li>JSON processing</li>
-            </ul>
-          </article>
-
-          <article class="expertise-card glass-panel glass-tilt reveal-focus" data-tilt="7" style="--reveal-delay: 180ms">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <span class="card-index">03</span>
-            <div class="card-icon-wrap">
-              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            </div>
-            <h3>Cybersecurity</h3>
-            <p>Applying threat detection concepts and ethical hacking principles to understand risk and strengthen digital environments.</p>
-            <ul>
-              <li>Threat detection</li>
-              <li>Security assessment</li>
-              <li>IoT security</li>
-            </ul>
-          </article>
-
-          <article class="expertise-card glass-panel glass-tilt reveal-focus" data-tilt="7" style="--reveal-delay: 270ms">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <span class="card-index">04</span>
-            <div class="card-icon-wrap">
-              <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
-            </div>
-            <h3>Networks &amp; Infrastructure</h3>
-            <p>Configuring, troubleshooting, and understanding the network layer that keeps modern applications connected.</p>
-            <ul>
-              <li>Routing &amp; switching</li>
-              <li>VLAN management</li>
-              <li>TCP/IP &amp; Linux</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="work-section section" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-heading reveal-focus">
-          <div>
-            <p class="section-kicker">04 / Selected focus</p>
-            <h2 id="work-title">Where curiosity<br /><span>becomes capability.</span></h2>
-          </div>
-          <p class="section-note glass-panel">
-            A growing collection of learning projects and technical directions shaped by security, scale, and impact.
-          </p>
-        </div>
-
-        <div class="project-list">
-          <article class="project-row glass-panel glass-tilt reveal-focus" data-tilt="3" style="--reveal-delay: 0ms">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <div class="project-number">01</div>
-            <div class="project-main">
-              <p class="project-type">Research affiliation · IoT security</p>
-              <h3>Secured IoT Devices Lab</h3>
-              <p>Exploring security fundamentals for connected devices and the networks they rely on, as part of the SID research community at UET Peshawar.</p>
-              <div class="tag-list">
-                <span>IoT</span>
-                <span>Threat modeling</span>
-                <span>Research</span>
+            <div class="profile-portrait-shell">
+              <div class="portrait-ring">
+                <img
+                  src="yasir.jpng.jpeg"
+                  alt="Portrait of Yasir Ali Khan"
+                  class="portrait-img"
+                  width="320"
+                  height="320"
+                />
               </div>
-            </div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-
-          <article class="project-row glass-panel glass-tilt reveal-focus" data-tilt="3" style="--reveal-delay: 100ms">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <div class="project-number">02</div>
-            <div class="project-main">
-              <p class="project-type">Development direction · Python</p>
-              <h3>Data-first API systems</h3>
-              <p>Designing the foundations of lightweight APIs that process structured information cleanly and make useful data easier to access.</p>
-              <div class="tag-list">
-                <span>Python</span>
-                <span>FastAPI</span>
-                <span>JSON</span>
-              </div>
-            </div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-
-          <article class="project-row glass-panel glass-tilt reveal-focus" data-tilt="3" style="--reveal-delay: 200ms">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <div class="project-number">03</div>
-            <div class="project-main">
-              <p class="project-type">Core practice · Networking</p>
-              <h3>Network visibility &amp; defense</h3>
-              <p>Building a stronger understanding of how routing, switching, VLANs, and threat detection work together to create safer networks.</p>
-              <div class="tag-list">
-                <span>CCNA</span>
-                <span>TCP/IP</span>
-                <span>Security</span>
-              </div>
-            </div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="journey-section section" id="journey" aria-labelledby="journey-title">
-      <div class="container journey-grid">
-        <div class="reveal-focus">
-          <p class="section-kicker">05 / The journey</p>
-          <h2 id="journey-title">Learning with<br /><span>intention.</span></h2>
-          <p class="journey-intro">
-            Every certification and affiliation is another way to make the fundamentals stronger.
-          </p>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-item glass-panel reveal-focus" style="--reveal-delay: 0ms">
-            <span class="timeline-year">CURRENT</span>
-            <div>
-              <h3>BS Information Technology</h3>
-              <p>University of Agriculture Peshawar</p>
-            </div>
-          </div>
-
-          <div class="timeline-item glass-panel reveal-focus" style="--reveal-delay: 110ms">
-            <span class="timeline-year">RESEARCH</span>
-            <div>
-              <h3>SID Research Associate</h3>
-              <p>Secured IoT Devices Lab · UET Peshawar</p>
-            </div>
-          </div>
-
-          <div class="timeline-item glass-panel reveal-focus" style="--reveal-delay: 220ms">
-            <span class="timeline-year">CERTIFIED</span>
-            <div>
-              <h3>CEH &amp; CCNA</h3>
-              <p>Ethical hacking · Networking foundations</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-card glass-panel glass-tilt reveal-focus" data-tilt="4">
-          <div class="glass-glare" aria-hidden="true"></div>
-          <div class="contact-grid">
-            <div>
-              <p class="section-kicker">06 / Let’s connect</p>
-              <h2 id="contact-title">Have a challenge<br /><em>worth solving?</em></h2>
-            </div>
-
-            <div class="contact-details">
-              <p class="contact-copy">
-                Whether you want to talk about data, networks, security, or a future collaboration, I’d love to hear from you.
-              </p>
-              <a class="contact-email glass-pill" href="mailto:attaleghyasiralikhan@gmail.com">
-                attaleghyasiralikhan@gmail.com <span aria-hidden="true">↗</span>
-              </a>
-              <p class="contact-location">
+              <div class="location-chip">
                 <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                Peshawar, Khyber Pakhtunkhwa, Pakistan
+                <span>Rawalpindi / Peshawar, Pakistan</span>
+              </div>
+            </div>
+
+            <div class="profile-highlights">
+              <div class="highlight-pill">
+                <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                <span>FDE Trainee ’26</span>
+              </div>
+              <div class="highlight-pill">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <span>CEH &amp; CCNA</span>
+              </div>
+              <div class="highlight-pill">
+                <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                <span>RAG · LLMs · MCP</span>
+              </div>
+              <div class="highlight-pill">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span>8th Sem BS IT</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. About Section (Asymmetric Frosted Bento Grid) -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-badge">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            About Me
+          </span>
+          <h2 id="about-title" class="section-title">
+            Where business requirements meet <span class="gradient-text">live production code</span>
+          </h2>
+        </div>
+
+        <div class="about-bento">
+          <article class="glass-card bento-main reveal" style="--delay: 0ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="bento-icon icon-blue" aria-hidden="true">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3>Shipping reliable, security-first systems end to end</h3>
+            <p>
+              I’m an 8th-semester BS Information Technology student and Forward Deployed Engineering
+              (FDE) trainee who enjoys taking messy, real-world problems and shipping clean,
+              production-ready software. My work connects full-stack web applications, REST APIs,
+              retrieval-augmented generation (RAG) pipelines, LLM-powered AI agents, and cloud
+              identity security.
+            </p>
+            <p>
+              Backed by hands-on offensive and defensive security training as a Certified Ethical
+              Hacker (CEH), I build with reliability, observability, and least-privilege principles
+              baked in from day one.
+            </p>
+            <div class="bento-mini-stats">
+              <div>
+                <strong>5-Layer</strong>
+                <span>Identity Governance Pipeline</span>
+              </div>
+              <div>
+                <strong>Multi-Agent</strong>
+                <span>Workflows &amp; MCP Tools</span>
+              </div>
+              <div>
+                <strong>2027</strong>
+                <span>Expected BS IT Graduation</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card bento-edu reveal" style="--delay: 80ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="bento-icon icon-indigo" aria-hidden="true">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="bento-label">Education</span>
+            <h3>BS Information Technology</h3>
+            <p class="bento-sub">University of Agriculture, Peshawar</p>
+            <p class="bento-desc">
+              Currently in my <strong>8th semester</strong> (Expected 2027), building strong
+              foundations in software engineering, databases, networking, and cybersecurity.
+            </p>
+          </article>
+
+          <article class="glass-card bento-fde reveal" style="--delay: 140ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="bento-icon icon-teal" aria-hidden="true">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span class="bento-label">Active Cohort · 2026</span>
+            <h3>FDE Trainee — Rapidev Skillsprint</h3>
+            <p class="bento-sub">Edversity CoE Islamabad</p>
+            <p class="bento-desc">
+              Building production-oriented systems with <strong>FastAPI</strong>, full-stack web
+              development, <strong>RAG pipelines</strong>, <strong>AI agents</strong>,
+              <strong>LLMs</strong>, and modern system design.
+            </p>
+          </article>
+
+          <article class="glass-card bento-certs reveal" style="--delay: 200ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="bento-icon icon-amber" aria-hidden="true">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <span class="bento-label">Credentials</span>
+            <h3>Certifications &amp; Training</h3>
+            <ul class="cert-list">
+              <li>
+                <span class="cert-dot dot-blue" aria-hidden="true"></span>
+                <div>
+                  <strong>CEH</strong> — Certified Ethical Hacker
+                </div>
+              </li>
+              <li>
+                <span class="cert-dot dot-teal" aria-hidden="true"></span>
+                <div>
+                  <strong>CCNA</strong> — Cisco NetAcad
+                </div>
+              </li>
+              <li>
+                <span class="cert-dot dot-indigo" aria-hidden="true"></span>
+                <div>
+                  <strong>Advanced Python</strong> — NAVTTC
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Projects Section -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-badge">
+              <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+              Featured Projects
+            </span>
+            <h2 id="projects-title" class="section-title">
+              Selected builds in <span class="gradient-text">Security, Web &amp; AI</span>
+            </h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button class="filter-pill" type="button" data-filter="security" aria-pressed="false">
+              Security &amp; Cloud
+            </button>
+            <button class="filter-pill" type="button" data-filter="fullstack" aria-pressed="false">
+              Full-Stack &amp; AI
+            </button>
+            <button class="filter-pill" type="button" data-filter="ai" aria-pressed="false">
+              RAG &amp; Agents
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+          <article
+            class="glass-card project-card reveal"
+            data-category="security"
+            style="--delay: 0ms"
+          >
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="project-banner banner-security">
+              <div class="banner-icon" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <span class="banner-tag">Security &amp; Cloud</span>
+            </div>
+
+            <div class="project-body">
+              <h3>NHI-Guard &amp; IdentityShield</h3>
+              <p>
+                A 5-layer non-human identity governance pipeline and read-only security platform
+                normalizing identity data, scoring risk, and monitoring AWS IAM, Google Cloud IAM,
+                Microsoft Entra ID, and HashiCorp Vault KV v2.
               </p>
+
+              <div class="tech-tags">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>PostgreSQL</span>
+                <span>Neo4j</span>
+                <span>Redis</span>
+                <span>Docker</span>
+                <span>Railway</span>
+              </div>
+
+              <div class="project-links">
+                <a
+                  class="btn btn-primary btn-xs"
+                  href="https://identityshield-production-6cba7b2e.up.railway.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  Live App
+                </a>
+                <a
+                  class="btn btn-glass btn-xs"
+                  href="https://github.com/YASIR-web-hack-ese/IdentityShield"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article
+            class="glass-card project-card reveal"
+            data-category="fullstack"
+            style="--delay: 90ms"
+          >
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="project-banner banner-atelier">
+              <div class="banner-icon" aria-hidden="true">
+                <i class="fa-regular fa-gem"></i>
+              </div>
+              <span class="banner-tag">Full-Stack &amp; AI</span>
+            </div>
+
+            <div class="project-body">
+              <h3>E Com.Gemstones &amp; 3D Atelier</h3>
+              <p>
+                A luminous glassmorphism e-commerce storefront and 3D Atelier backed by a
+                coordinated multi-agent workflow (Design, Frontend, Content, Asset, SEO, and QA) to
+                automate iterative storefront updates.
+              </p>
+
+              <div class="tech-tags">
+                <span>Full-Stack Web</span>
+                <span>Multi-Agent System</span>
+                <span>3D &amp; Glass UI</span>
+              </div>
+
+              <div class="project-links">
+                <a
+                  class="btn btn-glass btn-xs"
+                  href="https://github.com/YASIR-web-hack-ese"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Explore on GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article
+            class="glass-card project-card reveal"
+            data-category="ai"
+            style="--delay: 180ms"
+          >
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="project-banner banner-rag">
+              <div class="banner-icon" aria-hidden="true">
+                <i class="fa-solid fa-diagram-project"></i>
+              </div>
+              <span class="banner-tag">RAG &amp; Agents</span>
+            </div>
+
+            <div class="project-body">
+              <h3>RAG &amp; Agentic Workflows</h3>
+              <p>
+                Architected offline document ingestion and online inference RAG pipelines paired
+                with Model Context Protocol (MCP) endpoints so tool-calling AI agents retrieve
+                grounded context and execute reliable actions.
+              </p>
+
+              <div class="tech-tags">
+                <span>LLMs</span>
+                <span>RAG</span>
+                <span>MCP</span>
+                <span>AI Agents</span>
+              </div>
+
+              <div class="project-links">
+                <a
+                  class="btn btn-glass btn-xs"
+                  href="https://github.com/YASIR-web-hack-ese"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Explore on GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact strip for additional open-source repos -->
+        <div class="more-work glass-card reveal" style="--delay: 220ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <div class="more-work-label">
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+            <span>More Open-Source Work</span>
+          </div>
+          <div class="more-work-links">
+            <a
+              class="mini-repo-link"
+              href="https://github.com/YASIR-web-hack-ese/shoeverse-full-stack-web"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <strong>Shoeverse</strong>
+              <span>Full-Stack Web</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a
+              class="mini-repo-link"
+              href="https://github.com/YASIR-web-hack-ese/noor-foods-api"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <strong>Noor Foods API</strong>
+              <span>REST API Backend</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experience Section -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-badge">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            Experience
+          </span>
+          <h2 id="experience-title" class="section-title">
+            Hands-on roles across <span class="gradient-text">AI, Data &amp; IT Systems</span>
+          </h2>
+        </div>
+
+        <div class="experience-list">
+          <article class="glass-card exp-card reveal" style="--delay: 0ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="exp-meta">
+              <span class="exp-badge badge-blue">2026 · Current</span>
+              <span class="exp-org">Edversity CoE Islamabad</span>
+            </div>
+            <div class="exp-content">
+              <h3>FDE Trainee — Rapidev Skillsprint Cohort</h3>
+              <p>
+                Building production-style full-stack web apps, FastAPI backends, RAG pipelines,
+                LLM-driven AI agents, and resilient system architectures bridging user needs with
+                deployed code.
+              </p>
+              <div class="tech-tags">
+                <span>FastAPI</span>
+                <span>Full-Stack Web</span>
+                <span>RAG Pipelines</span>
+                <span>AI Agents</span>
+                <span>System Design</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card exp-card reveal" style="--delay: 90ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="exp-meta">
+              <span class="exp-badge badge-teal">Data &amp; IoT</span>
+              <span class="exp-org">UET Peshawar</span>
+            </div>
+            <div class="exp-content">
+              <h3>Big Data Specialist — Secured IoT Devices Lab</h3>
+              <p>
+                Engineered ETL pipelines and Dockerized data workflows using Apache Airflow, SQL,
+                Snowflake, and AWS (<code>boto3</code>) to process telemetry and support IoT
+                security analytics with robust API error handling.
+              </p>
+              <div class="tech-tags">
+                <span>ETL Pipelines</span>
+                <span>Apache Airflow</span>
+                <span>Snowflake</span>
+                <span>AWS / boto3</span>
+                <span>Docker</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card exp-card reveal" style="--delay: 180ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="exp-meta">
+              <span class="exp-badge badge-indigo">Internship</span>
+              <span class="exp-org">Tech Solutions Inc.</span>
+            </div>
+            <div class="exp-content">
+              <h3>IT Intern</h3>
+              <p>
+                Supported day-to-day IT operations, network and systems troubleshooting, user
+                enablement, and full-stack software maintenance in a collaborative engineering
+                environment.
+              </p>
+              <div class="tech-tags">
+                <span>IT Operations</span>
+                <span>Networking</span>
+                <span>Troubleshooting</span>
+                <span>Web Support</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tech Stack Section -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-badge">
+            <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+            Tech Stack
+          </span>
+          <h2 id="stack-title" class="section-title">
+            Tools I use to <span class="gradient-text">architect, build &amp; protect</span>
+          </h2>
+        </div>
+
+        <div class="stack-grid">
+          <article class="glass-card stack-card reveal" style="--delay: 0ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="stack-head">
+              <span class="bento-icon icon-indigo" aria-hidden="true">
+                <i class="fa-solid fa-brain"></i>
+              </span>
+              <h3>AI &amp; Agents</h3>
+            </div>
+            <div class="stack-pills">
+              <span>RAG Pipelines</span>
+              <span>LLMs</span>
+              <span>AI Agents</span>
+              <span>MCP</span>
+              <span>Machine Learning</span>
+              <span>System Design</span>
+            </div>
+          </article>
+
+          <article class="glass-card stack-card reveal" style="--delay: 70ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="stack-head">
+              <span class="bento-icon icon-blue" aria-hidden="true">
+                <i class="fa-solid fa-code"></i>
+              </span>
+              <h3>Full-Stack &amp; Backend</h3>
+            </div>
+            <div class="stack-pills">
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>Flask</span>
+              <span>REST APIs</span>
+              <span>HTML / CSS / JS</span>
+              <span>Docker</span>
+              <span>Railway</span>
+            </div>
+          </article>
+
+          <article class="glass-card stack-card reveal" style="--delay: 140ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="stack-head">
+              <span class="bento-icon icon-teal" aria-hidden="true">
+                <i class="fa-solid fa-database"></i>
+              </span>
+              <h3>Data &amp; Infrastructure</h3>
+            </div>
+            <div class="stack-pills">
+              <span>SQL</span>
+              <span>PostgreSQL</span>
+              <span>Neo4j</span>
+              <span>Redis</span>
+              <span>ETL Pipelines</span>
+              <span>Apache Airflow</span>
+              <span>Snowflake</span>
+            </div>
+          </article>
+
+          <article class="glass-card stack-card reveal" style="--delay: 210ms">
+            <span class="sheen" aria-hidden="true"></span>
+            <div class="stack-head">
+              <span class="bento-icon icon-amber" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+              </span>
+              <h3>Cloud &amp; Security</h3>
+            </div>
+            <div class="stack-pills">
+              <span>AWS (boto3)</span>
+              <span>AWS IAM</span>
+              <span>Google Cloud IAM</span>
+              <span>Microsoft Entra ID</span>
+              <span>HashiCorp Vault</span>
+              <span>Linux</span>
+              <span>CEH · CCNA</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact Section -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel glass-card reveal">
+          <span class="sheen" aria-hidden="true"></span>
+
+          <div class="contact-grid">
+            <div class="contact-info">
+              <span class="section-badge">
+                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                Get in Touch
+              </span>
+              <h2 id="contact-title" class="section-title">
+                Let’s build something <span class="gradient-text">impactful together</span>
+              </h2>
+              <p class="contact-lead">
+                Open to Forward Deployed Engineering roles, full-stack &amp; AI agent builds,
+                cloud security collaborations, and meaningful technical challenges.
+              </p>
+
+              <div class="email-box">
+                <a class="email-link" href="mailto:attaleghyasiralikhan@gmail.com">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  <span>attaleghyasiralikhan@gmail.com</span>
+                </a>
+                <button
+                  class="copy-btn"
+                  id="copyEmailBtn"
+                  type="button"
+                  aria-label="Copy email address"
+                >
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  <span id="copyEmailLabel">Copy</span>
+                </button>
+              </div>
+
+              <div class="contact-meta">
+                <p>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  Rawalpindi / Peshawar, Pakistan
+                </p>
+                <div class="contact-socials">
+                  <a
+                    class="social-pill"
+                    href="https://github.com/YASIR-web-hack-ese"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    GitHub
+                  </a>
+                  <a
+                    class="social-pill"
+                    href="https://www.linkedin.com/in/yasir-ali-khan-887145280"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Working UI Contact Form -->
+            <div class="contact-form-shell">
+              <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contactName">Name</label>
+                    <input
+                      id="contactName"
+                      name="name"
+                      type="text"
+                      placeholder="Your name"
+                      autocomplete="name"
+                      required
+                    />
+                    <span class="field-error" id="nameError" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="contactEmail">Email</label>
+                    <input
+                      id="contactEmail"
+                      name="email"
+                      type="email"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required
+                    />
+                    <span class="field-error" id="emailError" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactSubject">Subject</label>
+                  <input
+                    id="contactSubject"
+                    name="subject"
+                    type="text"
+                    placeholder="Project idea, FDE opportunity, or collaboration"
+                    required
+                  />
+                  <span class="field-error" id="subjectError" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactMessage">Message</label>
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="4"
+                    placeholder="Tell me a bit about what you're building..."
+                    required
+                  ></textarea>
+                  <span class="field-error" id="messageError" role="alert"></span>
+                </div>
+
+                <button class="btn btn-primary btn-block" type="submit">
+                  <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                  Send Message
+                </button>
+              </form>
+
+              <!-- Success confirmation panel -->
+              <div class="form-success" id="formSuccess" hidden aria-live="polite">
+                <div class="success-icon" aria-hidden="true">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <h3>Message ready to send!</h3>
+                <p id="successSummary">
+                  Thanks for reaching out. Your message has been prepared for Yasir Ali Khan.
+                </p>
+                <div class="success-actions">
+                  <a class="btn btn-primary btn-sm" id="mailtoLaunchBtn" href="mailto:attaleghyasiralikhan@gmail.com">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                    Open in Email Client
+                  </a>
+                  <button class="btn btn-glass btn-sm" id="copyMessageBtn" type="button">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                    <span id="copyMessageLabel">Copy Message</span>
+                  </button>
+                  <button class="btn btn-ghost btn-sm" id="resetFormBtn" type="button">
+                    Send Another Message
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -417,33 +836,36 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-wrap glass-panel">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">Y</span>
-        <span>Yasir<span class="brand-dot">.</span></span>
-      </a>
-      <p>© 2026 Yasir Ali Khan. Built with purpose.</p>
-      <div class="social-links">
-        <a
-          class="glass-pill"
-          href="https://www.linkedin.com/in/yasir-ali-khan-887145280"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn profile — Yasir Ali Khan"
-          title="LinkedIn — Yasir Ali Khan"
-        >
-          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+    <div class="container">
+      <div class="footer-bar glass-card">
+        <a class="brand" href="#top">
+          <span class="brand-badge" aria-hidden="true">YK</span>
+          <span class="brand-name">Yasir Ali Khan</span>
         </a>
-        <a
-          class="glass-pill"
-          href="https://github.com/YASIR-web-hack-ese"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub profile — YASIR-web-hack-ese"
-          title="GitHub — YASIR-web-hack-ese"
-        >
-          <i class="fa-brands fa-github" aria-hidden="true"></i>
-        </a>
+
+        <p class="footer-copy">© 2026 Yasir Ali Khan · Built, shipped &amp; secured.</p>
+
+        <div class="footer-socials">
+          <a
+            href="https://github.com/YASIR-web-hack-ese"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/yasir-ali-khan-887145280"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:attaleghyasiralikhan@gmail.com" aria-label="Email Yasir Ali Khan">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
